@@ -1,8 +1,11 @@
 <script lang="ts">
-	let { data } = $props();
-	const { content: Post, metadata } = data;
+	import { resolve } from '$app/paths';
 
-	const jsonLd = {
+	let { data } = $props();
+	const Post = $derived(data.content);
+	const metadata = $derived(data.metadata);
+
+	const jsonLd = $derived({
 		'@context': 'https://schema.org',
 		'@type': 'BlogPosting',
 		headline: metadata.title,
@@ -25,7 +28,7 @@
 			'@type': 'WebPage',
 			'@id': `https://www.blackshoretech.com/blog/${data.slug}`
 		}
-	};
+	});
 </script>
 
 <svelte:head>
@@ -54,7 +57,8 @@
 	<meta name="twitter:image" content="https://www.blackshoretech.com/logo.png" />
 
 	<!-- JSON-LD Structured Data -->
-	{@html `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`}
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`}
 </svelte:head>
 
 <main class="relative min-h-screen text-white">
@@ -63,7 +67,7 @@
 			<article>
 				<header class="mb-12">
 					<a
-						href="/blog"
+						href={resolve('/blog')}
 						class="mb-8 inline-block border-b border-zinc-700 pb-1 font-serif text-sm text-zinc-400 transition-colors hover:border-zinc-300 hover:text-zinc-300"
 					>
 						← Back
@@ -92,7 +96,9 @@
 	</div>
 </main>
 
-<style>
+<style lang="postcss">
+	@reference '../../../app.css';
+
 	:global(body) {
 		background-color: #000;
 		color: #fff;
