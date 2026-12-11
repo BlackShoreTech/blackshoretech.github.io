@@ -1,13 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-  import { Scene } from './scene'
+	import { Scene } from './scene';
 
-  let el: HTMLDivElement | null = $state(null)
+	let el: HTMLDivElement;
 
-  onMount(() => {
-      const scene = new Scene({ el })
-  })
-
+	onMount(() => {
+		new Scene({ el });
+	});
 </script>
 
-<div  bind:this={el}></div>
+<div bind:this={el}></div>
