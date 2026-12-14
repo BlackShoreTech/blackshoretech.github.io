@@ -14,7 +14,11 @@
 		<Scene />
 	</div>
 	<div class="content-container">
-		<nav class="sticky top-0 z-40 border-b border-zinc-800 bg-black/90 backdrop-blur-xs">
+		<nav class="sticky top-0 z-40">
+			<div
+				class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[170%] bg-gradient-to-b from-black from-45% via-black/70 to-transparent"
+				aria-hidden="true"
+			></div>
 			<div class="container mx-auto flex items-center justify-between px-8 py-6">
 				<h1 class="silver-text font-serif text-xl tracking-tight">Blackshore Technology</h1>
 				<div class="flex gap-8">

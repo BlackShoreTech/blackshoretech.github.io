@@ -5,7 +5,8 @@
 	let el: HTMLDivElement;
 
 	onMount(() => {
-		new Scene({ el });
+		const scene = new Scene({ el });
+		return () => scene.destroy();
 	});
 </script>
 

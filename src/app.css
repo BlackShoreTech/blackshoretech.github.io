@@ -26,3 +26,24 @@
 	-webkit-text-fill-color: transparent;
 	filter: drop-shadow(0 0 30px rgba(200, 200, 200, 0.3));
 }
+
+.reveal {
+	opacity: 0;
+	transform: translateY(1rem);
+	transition:
+		opacity 900ms ease,
+		transform 900ms ease;
+}
+
+.reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+.eyebrow {
+	font-family: ui-sans-serif, system-ui, sans-serif;
+	font-size: 0.7rem;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: #71717a;
+}

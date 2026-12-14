@@ -27,7 +27,8 @@
 </main>
 
 <style>
-	:global(*) {
+	main,
+	main :global(*) {
 		font-family: 'OCR A', 'OCR A Std', monospace;
 		letter-spacing: 0.05em;
 	}

@@ -30,12 +30,11 @@ vec2 fade(vec2 t) {
     return t*t*t*(t*(t*6.0-15.0)+10.0);
 }
 
-// Classic Perlin noise
 float cnoise(vec2 P)
 {
     vec4 Pi = floor(P.xyxy) + vec4(0.0, 0.0, 1.0, 1.0);
     vec4 Pf = fract(P.xyxy) - vec4(0.0, 0.0, 1.0, 1.0);
-    Pi = mod289(Pi); // To avoid truncation effects in permutation
+    Pi = mod289(Pi);
     vec4 ix = Pi.xzxz;
     vec4 iy = Pi.yyww;
     vec4 fx = Pf.xzxz;
@@ -74,25 +73,38 @@ float map(float value, float oldMin, float oldMax, float newMin, float newMax) {
     return newMin + (newMax - newMin) * (value - oldMin) / (oldMax - oldMin);
 }
 
-varying vec3 vUv;
-varying float vTime;
-varying float vZ;
 uniform float time;
+uniform float clock;
+uniform float amplitude;
+uniform vec3 mouse;
+uniform float mouseStrength;
+uniform float energy;
+uniform float pointSize;
+
+varying float vZ;
+varying float vGlow;
+
 void main()
 {
-    vUv = position;
-    vTime = time;
     vec3 newPos = position;
     vec2 peak = vec2(1.0 - abs(.5 - uv.x), 1.0 - abs(.5 - uv.y));
     vec2 noise = vec2(
         map(cnoise(vec2(0.3 * time + uv.x * 5., uv.y * 5.)), 0., 1., -2., (peak.x * peak.y * 30.)),
         map(cnoise(vec2(-0.3 * time + uv.x * 5., uv.y * 5.)), 0., 1., -2., 25.)
     );
+    newPos.z += noise.x * .06 * noise.y * amplitude;
 
-    //newPos.x += noise.x * 10.;
-    newPos.z += noise.x * .06 * noise.y;
-    vZ = newPos.z;
-    vec4 mvPosition = modelViewMatrix * vec4( newPos, 1.0 );
-    gl_PointSize = 5.0;
-    gl_Position = projectionMatrix * mvPosition;
+    vec4 world = modelMatrix * vec4(newPos, 1.0);
+
+    float d = distance(world.xz, mouse.xz);
+    float bump = exp(-(d * d) / 3600.0);
+    float ripple = sin(d * 0.07 - clock * 4.0) * exp(-d / 110.0) * (0.35 + energy);
+    float lift = mouseStrength * (bump * 12.0 + ripple * 5.0);
+    world.y += lift;
+
+    vZ = newPos.z * amplitude + lift * 0.5;
+    vGlow = mouseStrength * (bump + max(ripple, 0.0) * 0.35);
+
+    gl_PointSize = pointSize * (1.0 + vGlow * 0.5);
+    gl_Position = projectionMatrix * viewMatrix * world;
 }
