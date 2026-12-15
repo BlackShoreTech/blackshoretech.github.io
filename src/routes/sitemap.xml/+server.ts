@@ -1,5 +1,5 @@
-import { slugFromPath } from '$lib/utils';
-import { dev } from '$app/environment';
+import { slugFromPath } from '#lib/utils.ts';
+import { dev } from '$app/env';
 
 export const prerender = true;
 

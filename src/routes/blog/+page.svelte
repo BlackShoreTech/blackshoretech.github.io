@@ -1,14 +1,8 @@
 <script lang="ts">
-	interface BlogPost {
-		slug: string;
-		title: string;
-		description: string;
-		date: string;
-		author: string;
-	}
+	import { resolve } from '$app/paths';
 
 	let { data } = $props();
-	const posts: BlogPost[] = data.posts;
+	const posts = $derived(data.posts);
 </script>
 
 <svelte:head>
@@ -51,9 +45,9 @@
 			<h1 class="silver-text mb-16 font-serif text-5xl tracking-tight md:text-6xl">Insights</h1>
 
 			<div class="space-y-12">
-				{#each posts as post}
+				{#each posts as post (post.slug)}
 					<article class="border-b border-zinc-800 pb-12 last:border-0">
-						<a href="/blog/{post.slug}" class="group block">
+						<a href={resolve('/blog/[slug]', { slug: post.slug })} class="group block">
 							<time datetime={post.date} class="font-serif text-sm text-zinc-600">
 								{new Date(post.date).toLocaleDateString('en-US', {
 									year: 'numeric',

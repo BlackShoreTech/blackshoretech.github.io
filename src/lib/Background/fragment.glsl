@@ -1,18 +1,19 @@
-varying vec3 vUv;
-varying float vTime;
 varying float vZ;
-uniform sampler2D particleTexture;
+varying float vGlow;
 
 float map(float value, float oldMin, float oldMax, float newMin, float newMax) {
     return newMin + (newMax - newMin) * (value - oldMin) / (oldMax - oldMin);
 }
 
-
 void main()
 {
-    float alpha = map(vZ / 2., -1. / 2., 30. / 2., 0.02, 0.15); 
-    vec3 color = vec3(0.6, 0.6, 0.6);
+    float alpha = clamp(map(vZ / 2., -1. / 2., 30. / 2., 0.02, 0.15), 0.0, 0.3);
+    alpha += vGlow * 0.12;
 
-    gl_FragColor = vec4( color, alpha);
-    gl_FragColor = gl_FragColor * texture2D( particleTexture, gl_PointCoord );
+    vec3 color = mix(vec3(0.6), vec3(0.78, 0.84, 0.95), clamp(vGlow * 0.7, 0.0, 1.0));
+
+    float d = length(gl_PointCoord - 0.5) * 2.0;
+    float sprite = pow(max(1.0 - d, 0.0), 1.8);
+
+    gl_FragColor = vec4(color, alpha * sprite);
 }

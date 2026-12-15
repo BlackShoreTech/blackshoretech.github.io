@@ -9,12 +9,12 @@ declare global {
 		// interface Platform {}
 
 		interface MdsvexFile {
-			default: import('svelte/internal').SvelteComponent;
+			default: import('svelte').Component;
 			metadata: Record<string, string>;
 		}
-	
+
 		type MdsvexResolver = () => Promise<MdsvexFile>;
-	
+
 		interface BlogPost {
 			slug: string;
 			title: string;
