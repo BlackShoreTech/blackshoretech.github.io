@@ -4,10 +4,12 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { mdsvex } from 'mdsvex';
 import { defineConfig } from 'vite';
+import mkcert from 'vite-plugin-mkcert';
 import mdsvexConfig from './mdsvex.config.js';
 
 export default defineConfig({
 	plugins: [
+		mkcert(),
 		tailwindcss(),
 		mdsvex(mdsvexConfig),
 		sveltekit({

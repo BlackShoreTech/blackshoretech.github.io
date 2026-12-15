@@ -1,5 +1,8 @@
 <script lang="ts">
+	import AppHub from '#lib/AppHub/AppHub.svelte';
 	import ChromeTitle from '#lib/ChromeTitle/ChromeTitle.svelte';
+	import HarnessDemo from '#lib/HarnessDemo.svelte';
+	import SessionDemo from '#lib/ContextGraph/SessionDemo.svelte';
 	import { reveal } from '#lib/reveal.ts';
 	import { onMount } from 'svelte';
 
@@ -12,12 +15,14 @@
 	const email = 'contact@blackshoretech.com';
 	const mailto = `mailto:${email}`;
 
+	const description =
+		'Blackshore Technology is an AI engineering consultancy in Dublin. We connect AI agents to company records and build internal tools that staff can share.';
+
 	const jsonLd = {
 		'@context': 'https://schema.org',
 		'@type': 'Organization',
 		name: 'Blackshore Technology Limited',
-		description:
-			'AI engineering for businesses: company context, agent harnesses and AI integration, from pilot to daily use.',
+		description,
 		url: 'https://www.blackshoretech.com',
 		logo: 'https://www.blackshoretech.com/logo.png',
 		address: {
@@ -36,161 +41,13 @@
 		]
 	};
 
-	const problems = [
-		{
-			title: 'It doesn\u2019t know your business',
-			description:
-				'It has read the internet. It has not read your contracts, your product codes, or the reason a decision was made last year.'
-		},
-		{
-			title: 'Nobody can vouch for it',
-			description:
-				'No one can say what it is allowed to touch, what it did yesterday, or whether last week\u2019s change made it better or worse.'
-		},
-		{
-			title: 'It never leaves the demo',
-			description:
-				'It works in a meeting. Then it meets live data, permissions and edge cases, and never reaches the people it was meant for.'
-		}
-	];
-
-	const goodFit = [
-		'You have a specific process AI should be handling',
-		'A pilot showed promise and then stalled',
-		'You want agents your team can trust with live systems',
-		'Your company knowledge is scattered across tools and people\u2019s heads'
-	];
-
-	const poorFit = [
-		'You want a strategy deck rather than working software',
-		'You need a large team on site for a year',
-		'You\u2019re looking for the cheapest way to add a chatbot'
-	];
-
-	const layers = [
-		{ name: 'Your people and procedures', note: 'Where the work happens', ours: false },
-		{ name: 'Integration', note: 'AI inside the tools you already use', ours: true },
-		{ name: 'Harness', note: 'Permissions, approvals, logs, tests', ours: true },
-		{ name: 'Company context', note: 'Your data, terminology and rules', ours: true },
-		{ name: 'Models', note: 'Bought in, and replaced every few months', ours: false }
-	];
-
-	const services = [
-		{
-			label: 'Company context',
-			title: 'We teach AI how your business works',
-			description:
-				'A model knows nothing about your company until someone puts it in a form it can use. For one part of your business, say customer contracts, we map the things, terms and rules involved and where each one lives, then write a set of test questions with known answers. You get a context any model can use, and a way to check it is right.',
-			items: [
-				'A map of your customers, products and rules, and how they connect (a context graph)',
-				'An agreed vocabulary: what your terms mean and how they relate (an ontology)',
-				'Retrieval across your documents and data',
-				'Test questions that show when an answer is wrong'
-			]
-		},
-		{
-			label: 'Agent harnesses',
-			title: 'Agents that act within limits you set',
-			description:
-				'An agent is a model plus everything built around it. Engineers call that surrounding system the harness: the tools it can use, what it may touch, what needs a person\u2019s sign-off, and a record of every action. It is the difference between an assistant that suggests and one you can let do the work.',
-			items: [
-				'Tools and permissions scoped to the job',
-				'Human approval where it matters',
-				'Evals: tests built from your own cases',
-				'Logs you can audit'
-			]
-		},
-		{
-			label: 'AI integration',
-			title: 'AI inside the systems you already run',
-			description:
-				'Not another chat window. We put AI into the workflows, internal tools and back-office procedures your team already uses, starting with one process and a measure of success agreed in advance. Typical starting points: document intake, quote preparation, compliance checks, support triage.',
-			items: [
-				'Workflow and back-office automation',
-				'Internal tools and assistants',
-				'Connections to your existing systems',
-				'Recovery for pilots that stalled'
-			]
-		}
-	];
-
-	const steps = [
-		{
-			number: '01',
-			title: 'Map',
-			description:
-				'We start with one workflow, not a transformation programme. A short, fixed-scope review of the process, the systems and the data ends in a written recommendation: go or no-go, what success looks like, and how it will be measured.'
-		},
-		{
-			number: '02',
-			title: 'Build',
-			description:
-				'We build inside your environment, against your own cases and alongside your team. You see working software early, with the test results that show whether it is good enough to ship.'
-		},
-		{
-			number: '03',
-			title: 'Hand over',
-			description:
-				'You own the code, the documentation and the tests, and it is built so the model underneath can be swapped as better ones arrive. Your team is trained to run it. We stay on if you want us to, not because you have to.'
-		}
-	];
-
-	const principles = [
-		{
-			title: 'Senior engineers, start to finish',
-			description:
-				'The people you speak to are the people who do the work. There is no junior team to hand it to.'
-		},
-		{
-			title: 'Few engagements at a time',
-			description:
-				'We take on a small number of projects so that each one gets our full attention until it is in use.'
-		},
-		{
-			title: 'Safety as engineering',
-			description:
-				'We have worked in AI safety and alignment research. Least-privilege access, approval gates and audit trails are designed in from the first day.'
-		}
-	];
-
-	const faqs = [
-		{
-			question: 'Why not build this in-house?',
-			answer:
-				'Often you should. We are useful when your team hasn\u2019t put agents into production before, or can\u2019t spare the people. We build alongside your engineers, and then we leave.'
-		},
-		{
-			question: 'You\u2019re a small firm. What happens when the project ends?',
-			answer:
-				'You keep everything: code, documentation, tests and the knowledge of how it works. Handover is planned from the first week, and your team is trained to run the system without us.'
-		},
-		{
-			question: 'Is our data safe?',
-			answer:
-				'We work inside your environment and your accounts. Agents get the minimum access the job needs, sensitive actions wait for a person, and everything is logged. You will know exactly which model providers see which data, and we build to GDPR and the EU AI Act.'
-		},
-		{
-			question: 'Our data is a mess. Do we need to fix that first?',
-			answer:
-				'No. We start with the context for one part of the business, not a data-platform rebuild, and extend it as each new use earns its place.'
-		},
-		{
-			question: 'How does an engagement start?',
-			answer:
-				'With a call, then a short, fixed-scope review of one workflow that ends in a written recommendation. If it isn\u2019t a good candidate for AI, we\u2019ll say so.'
-		}
-	];
-
 	const fade = (visible: boolean): string =>
 		visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0';
 </script>
 
 <svelte:head>
 	<title>AI Engineering for Business, Dublin | Blackshore Technology</title>
-	<meta
-		name="description"
-		content="A small senior team in Dublin taking AI from pilot to daily use: company context, agent harnesses and systems integration. You own the code."
-	/>
+	<meta name="description" content={description} />
 	<meta
 		name="keywords"
 		content="AI engineering, agent harness, context engineering, context graph, ontology, AI integration, AI agents, AI consultancy, Dublin, Ireland"
@@ -202,10 +59,7 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://www.blackshoretech.com/" />
 	<meta property="og:title" content="AI Engineering for Business, Dublin | Blackshore Technology" />
-	<meta
-		property="og:description"
-		content="A small senior team in Dublin taking AI from pilot to daily use: company context, agent harnesses and systems integration. You own the code."
-	/>
+	<meta property="og:description" content={description} />
 	<meta property="og:image" content="https://www.blackshoretech.com/logo.png" />
 	<meta property="og:locale" content="en_IE" />
 	<meta property="og:site_name" content="Blackshore Technology" />
@@ -217,10 +71,7 @@
 		name="twitter:title"
 		content="AI Engineering for Business, Dublin | Blackshore Technology"
 	/>
-	<meta
-		name="twitter:description"
-		content="A small senior team in Dublin taking AI from pilot to daily use: company context, agent harnesses and systems integration. You own the code."
-	/>
+	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content="https://www.blackshoretech.com/logo.png" />
 
 	<!-- JSON-LD Structured Data -->
@@ -278,252 +129,156 @@
 		</div>
 	</section>
 
-	{@render divider()}
+	<article class="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10">
+		<section class="chapter mx-auto max-w-3xl" use:reveal>
+			<h2>How much of your business can an agent see?</h2>
+			<p>
+				Open Claude Desktop and ask which customers are due to renew next quarter, what you agreed
+				with them last time and how much you made on each account.
+			</p>
+			<p>
+				If you had to answer that yourself, you’d probably start in the CRM. You’d open a few
+				contracts, ask Finance for a spreadsheet and check with a colleague about the deal they did
+				with one customer last November.
+			</p>
+			<p>
+				We think a growing share of office work will start in a conversation with an agent. The
+				interesting engineering question for us is how to give it the benefit of what that colleague
+				knows, while keeping the finance spreadsheet private.
+			</p>
+		</section>
 
-	<section class="relative z-10 px-8 py-24 md:py-32">
-		<div class="mx-auto max-w-6xl">
-			<div class="mx-auto max-w-3xl text-center" use:reveal>
-				<p class="eyebrow mb-6">The problem</p>
-				<h2 class="mb-6 font-serif text-3xl text-zinc-200 md:text-5xl">
-					The model is the easy part
-				</h2>
-				<p class="font-serif text-lg leading-relaxed text-zinc-500 md:text-xl">
-					Any company can buy a capable model. Whether it does useful work in yours depends on what
-					is built around it.
-				</p>
-			</div>
-
-			<div class="mt-16 grid gap-px bg-zinc-800/50 md:grid-cols-3">
-				{#each problems as problem, i (problem.title)}
-					<div class="bg-black p-8 md:p-10" use:reveal={i * 120}>
-						<h3 class="mb-4 font-serif text-xl text-zinc-200">{problem.title}</h3>
-						<p class="font-serif text-base leading-relaxed text-zinc-500">
-							{problem.description}
-						</p>
-					</div>
-				{/each}
-			</div>
-
-			<div class="mt-px grid gap-px bg-zinc-800/50 md:grid-cols-2" use:reveal>
-				<div class="bg-black p-8 md:p-10">
-					<p class="eyebrow mb-6">We&rsquo;re a good fit if</p>
-					<ul class="space-y-4">
-						{#each goodFit as item (item)}
-							<li class="flex gap-3 font-serif text-base text-zinc-300">
-								<span class="mt-[0.7em] h-px w-4 shrink-0 bg-zinc-400" aria-hidden="true"></span>
-								{item}
-							</li>
-						{/each}
-					</ul>
-				</div>
-				<div class="bg-black p-8 md:p-10">
-					<p class="eyebrow mb-6">Probably not if</p>
-					<ul class="space-y-4">
-						{#each poorFit as item (item)}
-							<li class="flex gap-3 font-serif text-base text-zinc-500">
-								<span class="mt-[0.7em] h-px w-4 shrink-0 bg-zinc-700" aria-hidden="true"></span>
-								{item}
-							</li>
-						{/each}
-					</ul>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	{@render divider()}
-
-	<section id="what-we-build" class="relative z-10 scroll-mt-24 px-8 py-24 md:py-32">
-		<div class="mx-auto max-w-6xl">
-			<div class="grid items-center gap-16 md:grid-cols-2">
-				<div use:reveal>
-					<p class="eyebrow mb-6">What we build</p>
-					<h2 class="mb-6 font-serif text-3xl text-zinc-200 md:text-5xl">
-						The layers between the model and your business
-					</h2>
-					<p class="font-serif text-lg leading-relaxed text-zinc-500">
-						Models are bought in, and they keep changing. Your people and procedures are yours. We
-						build the three layers in between, and they stay useful whichever model sits underneath.
+		<section class="chapter" id="what-we-build">
+			<div class="pair" use:reveal>
+				<div id="context">
+					<h2><span>Company knowledge</span>Which contract counts?</h2>
+					<p>
+						The contract says 180 days’ notice. An amendment cuts it to 90. Both documents are
+						signed, both turn up in a search, and only one gives you the right answer.
+					</p>
+					<p>
+						We work out how your business identifies a customer across systems and what makes one
+						agreement supersede another. Those definitions form your company’s ontology. The links
+						between actual customers, agreements and clauses form a context graph.
 					</p>
 				</div>
-
-				<ol class="space-y-2" use:reveal={150}>
-					{#each layers as layer (layer.name)}
-						<li
-							class="flex items-baseline justify-between gap-6 border px-6 py-5 {layer.ours
-								? 'border-zinc-600 bg-zinc-900/70'
-								: 'border-dashed border-zinc-800 bg-black/40'}"
-						>
-							<span class="font-serif text-lg {layer.ours ? 'text-zinc-100' : 'text-zinc-500'}">
-								{layer.name}
-							</span>
-							<span class="text-right font-serif text-sm text-zinc-500">{layer.note}</span>
-						</li>
-					{/each}
-				</ol>
+				<div>
+					<h2><span>Identity and permissions</span>Who’s asking?</h2>
+					<p>
+						The account manager needs the notice period. Finance wants to see the margin as well. A
+						contractor working on the account might only need the project brief.
+					</p>
+					<p>
+						We connect the agent to your sign-in system and check access as it retrieves each
+						record. We also test what happens when someone changes teams or loses access to a shared
+						folder.
+					</p>
+				</div>
 			</div>
+			<div class="mt-12" use:reveal><SessionDemo /></div>
+		</section>
 
-			<div class="mt-20 space-y-8">
-				{#each services as service, i (service.label)}
-					<article
-						class="grid gap-8 border border-zinc-800/60 bg-zinc-950/60 p-8 transition-colors duration-500 hover:border-zinc-700 md:grid-cols-12 md:p-12"
-						use:reveal
-					>
-						<div class="md:col-span-7">
-							<p class="eyebrow mb-5">
-								<span class="mr-3 text-zinc-700">0{i + 1}</span>{service.label}
-							</p>
-							<h3 class="mb-5 font-serif text-2xl text-zinc-100 md:text-3xl">{service.title}</h3>
-							<p class="font-serif text-base leading-relaxed text-zinc-400 md:text-lg">
-								{service.description}
-							</p>
-						</div>
-						<ul
-							class="space-y-3 self-center border-t border-zinc-800/60 pt-8 md:col-span-4 md:col-start-9 md:border-t-0 md:border-l md:pt-0 md:pl-10"
-						>
-							{#each service.items as item (item)}
-								<li class="flex gap-3 font-serif text-base text-zinc-400">
-									<span class="mt-[0.7em] h-px w-4 shrink-0 bg-zinc-600" aria-hidden="true"></span>
-									{item}
-								</li>
-							{/each}
-						</ul>
-					</article>
-				{/each}
+		<section class="chapter">
+			<div class="pair" use:reveal>
+				<h2><span>Internal software</span>Someone in Operations has already built it.</h2>
+				<div>
+					<p>
+						Give the person who manages renewals an afternoon with a coding agent and they might
+						build a tracker the whole sales team wants. Now they’re fielding questions about logins,
+						hosting and why everyone can see the same accounts.
+					</p>
+					<p>
+						We build a private app directory where staff can publish a tool, find one a colleague
+						has made or contribute a change. We handle the shared parts, including hosting, sign-in,
+						data access and a way to roll back a bad release. You decide who can publish to whom.
+					</p>
+				</div>
 			</div>
-		</div>
-	</section>
+			<div class="mt-12" use:reveal><AppHub /></div>
+		</section>
 
-	{@render divider()}
-
-	<section class="relative z-10 px-8 py-24 md:py-32">
-		<div class="mx-auto max-w-6xl">
-			<div class="mx-auto max-w-3xl text-center" use:reveal>
-				<p class="eyebrow mb-6">How we work</p>
-				<h2 class="font-serif text-3xl text-zinc-200 md:text-5xl">One workflow at a time</h2>
+		<section class="chapter pair">
+			<div use:reveal>
+				<h2><span>Agent infrastructure</span>What happens when you ask it to do something?</h2>
+				<p>
+					“Put a reminder in the CRM before we miss the notice deadline” sounds simple. Which date
+					should it use? What if a colleague has already set one? Can the person asking write to
+					that account?
+				</p>
+				<p>
+					We build the software that handles those decisions around the model. Engineers call it a
+					harness. It connects the agent to your tools, checks what it can do and records the
+					outcome.
+				</p>
+				<p>
+					We turn cases like a superseded clause or a duplicate reminder into tests your engineers
+					can run whenever they change a model or a tool.
+				</p>
 			</div>
+			<div use:reveal><HarnessDemo /></div>
+		</section>
 
-			<div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
-				{#each steps as step, i (step.number)}
-					<div class="border-t border-zinc-800 pt-8" use:reveal={i * 120}>
-						<p class="silver-text mb-6 inline-block font-serif text-4xl">{step.number}</p>
-						<h3 class="mb-4 font-serif text-2xl text-zinc-200">{step.title}</h3>
-						<p class="font-serif text-base leading-relaxed text-zinc-500">{step.description}</p>
-					</div>
-				{/each}
-			</div>
-
-			<p class="mt-16 text-center" use:reveal>
-				<a
-					href={mailto}
-					class="border-b border-zinc-700 pb-1 font-serif text-lg text-zinc-300 transition-colors hover:border-zinc-300 hover:text-white"
-				>
-					Have a workflow in mind? Tell us about it
-				</a>
+		<section class="chapter mx-auto max-w-3xl" use:reveal>
+			<h2>What do you still have to look up by hand?</h2>
+			<p>
+				Send us a question your team regularly has to piece together across several systems. Tell us
+				where you’d look and who you’d ask.
 			</p>
-		</div>
-	</section>
-
-	{@render divider()}
-
-	<section class="relative z-10 px-8 py-24 md:py-32">
-		<div class="mx-auto max-w-6xl">
-			<div class="mx-auto max-w-3xl text-center" use:reveal>
-				<p class="eyebrow mb-6">Why Blackshore</p>
-				<h2 class="font-serif text-3xl text-zinc-200 md:text-5xl">Small on purpose</h2>
-			</div>
-
-			<div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
-				{#each principles as principle, i (principle.title)}
-					<div use:reveal={i * 120}>
-						<h3 class="mb-3 font-serif text-xl text-zinc-200">{principle.title}</h3>
-						<p class="font-serif text-base leading-relaxed text-zinc-500">
-							{principle.description}
-						</p>
-					</div>
-				{/each}
-			</div>
-		</div>
-	</section>
-
-	{@render divider()}
-
-	<section class="relative z-10 px-8 py-24 md:py-32">
-		<div class="mx-auto max-w-3xl">
-			<div class="text-center" use:reveal>
-				<p class="eyebrow mb-6">Questions</p>
-				<h2 class="font-serif text-3xl text-zinc-200 md:text-5xl">Common questions</h2>
-			</div>
-
-			<div class="mt-16 border-t border-zinc-800" use:reveal>
-				{#each faqs as faq (faq.question)}
-					<details class="group border-b border-zinc-800">
-						<summary
-							class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-lg text-zinc-300 transition-colors hover:text-white md:text-xl"
-						>
-							{faq.question}
-							<span
-								class="shrink-0 font-sans text-xl text-zinc-600 transition-transform duration-300 group-open:rotate-45"
-								aria-hidden="true"
-							>
-								+
-							</span>
-						</summary>
-						<p class="pr-10 pb-8 font-serif text-base leading-relaxed text-zinc-500 md:text-lg">
-							{faq.answer}
-						</p>
-					</details>
-				{/each}
-			</div>
-		</div>
-	</section>
-
-	{@render divider()}
-
-	<section class="relative z-10 px-8 py-24 md:py-40">
-		<div class="mx-auto max-w-3xl text-center" use:reveal>
-			<h2 class="silver-text mb-6 inline-block font-serif text-4xl md:text-6xl">
-				Start with one workflow
-			</h2>
-
-			<p class="mx-auto mb-10 max-w-xl font-serif text-lg leading-relaxed text-zinc-500 md:text-xl">
-				Tell us about a process you think AI should be handling. We&rsquo;ll tell you whether it
-				should, and what it would take. Two or three lines is enough.
+			<p>
+				On a first call we can work through the example with you, identify which records an agent
+				would need and decide what would be worth testing with your team.
 			</p>
-
-			<div class="flex flex-col items-center gap-6">
-				<a
-					href={mailto}
-					class="group inline-flex items-center gap-2 border border-zinc-600 bg-zinc-800/50 px-10 py-4 font-serif text-lg text-zinc-100 transition-all hover:border-zinc-400 hover:bg-zinc-700/50 hover:text-white"
-				>
-					{email}
-					<span
-						class="inline-block transition-transform group-hover:translate-x-1"
-						aria-hidden="true"
-					>
-						&rarr;
-					</span>
-				</a>
-
-				<p class="font-serif text-sm text-zinc-600">Dublin, Ireland</p>
-			</div>
-		</div>
-	</section>
+			<a
+				href={mailto}
+				class="mt-9 inline-block border-b border-zinc-500 pb-1 font-serif text-lg text-zinc-200 hover:text-white sm:text-2xl"
+			>
+				{email} ↗
+			</a>
+		</section>
+	</article>
 </main>
-
-{#snippet divider()}
-	<div class="relative z-10 mx-auto w-full max-w-6xl px-8">
-		<div class="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent"></div>
-	</div>
-{/snippet}
 
 <style>
 	:global(body) {
 		background-color: #000;
 		color: #fff;
 	}
-
-	summary::-webkit-details-marker {
-		display: none;
+	.chapter {
+		border-top: 1px solid #27272a;
+		padding-block: clamp(4rem, 8vw, 8rem);
+		scroll-margin-top: 6rem;
+	}
+	.pair {
+		display: grid;
+		gap: 2.5rem;
+		align-items: start;
+	}
+	@media (min-width: 960px) {
+		.pair {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 5rem;
+		}
+	}
+	.chapter h2 {
+		font: 400 clamp(2rem, 3.5vw, 3.2rem)/1.1 var(--font-serif);
+		letter-spacing: -0.035em;
+		color: #e4e4e7;
+		text-wrap: balance;
+	}
+	h2 span {
+		display: block;
+		font: 500 0.72rem/1.5 var(--font-sans);
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: #a1a1aa;
+		margin-bottom: 1.5rem;
+	}
+	.chapter p {
+		font: 400 clamp(1.125rem, 1.5vw, 1.3rem)/1.55 var(--font-serif);
+		color: #b4b4bc;
+	}
+	.chapter p + p,
+	.chapter h2 + p {
+		margin-top: 1.25rem;
 	}
 </style>
